@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มีอะไรอยากบอกเธอ... 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Background -->
+    <div class="floating-hearts-container" id="floatingHearts"></div>
+    <div class="floating-flowers-container" id="floatingFlowers"></div>
+
+    <!-- PIN Lock Screen -->
+    <div class="pin-screen" id="pinScreen">
+        <div class="pin-container">
+            <div class="lock-icon">🔒</div>
+            <h2>ใส่รหัสลับก่อนเข้า</h2>
+            <p class="pin-hint">รหัส: ของขวัญ นะครับเธอ</p>
+            <div class="pin-dots" id="pinDots">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="pin-keypad">
+                <button onclick="enterPin(1)">1</button>
+                <button onclick="enterPin(2)">2</button>
+                <button onclick="enterPin(3)">3</button>
+                <button onclick="enterPin(4)">4</button>
+                <button onclick="enterPin(5)">5</button>
+                <button onclick="enterPin(6)">6</button>
+                <button onclick="enterPin(7)">7</button>
+                <button onclick="enterPin(8)">8</button>
+                <button onclick="enterPin(9)">9</button>
+                <button onclick="clearPin()">✕</button>
+                <button onclick="enterPin(0)">0</button>
+                <button onclick="checkPin()">✓</button>
+            </div>
+            <p class="pin-error" id="pinError">รหัสไม่ถูกต้อง ลองอีกครั้งนะ 💕</p>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="landing-content">
+            <div class="heart-beat">💖</div>
+            <h1 class="landing-title">มีอะไรอยากบอกเธอ...</h1>
+            <p class="landing-subtitle">กดเข้ามาสิ 💕</p>
+            <button class="enter-btn" onclick="goToMain()">
+                <span>👉 กดเพื่ออ่าน</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Letter Page -->
+    <div class="main-page" id="mainPage">
+        <!-- Music Control -->
+        <div class="music-control" onclick="toggleMusic()">
+            <span id="musicIcon">🎵</span>
+            <span class="music-text">เพลงประกอบ</span>
+        </div>
+
+        <!-- Audio (You can replace with your own music URL) -->
+        <audio id="bgMusic" loop>
+            <source src="4.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Letter Container -->
+        <div class="letter-container">
+            <div class="envelope" id="envelope">
+                <div class="envelope-front">
+                    <div class="wax-seal">💌</div>
+                    <p class="envelope-text">ฝากถึง: แฟนของเค้า  💕</p>
+                    <p class="envelope-hint">กดเพื่อเปิดจดหมาย</p>
+                </div>
+                <div class="letter-paper" id="letterPaper">
+                    <div class="letter-header">
+                        <span class="heart-icon">💗</span>
+                    </div>
+                    <h2 class="recipient-name" id="typingName"></h2>
+                    <div class="letter-content" id="letterContent"></div>
+                    <div class="letter-signature" id="letterSignature"></div>
+                    <div class="letter-footer">
+                        <span class="heart-icon">💗</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery-section" id="gallerySection">
+            <h3 class="section-title">💕 ความทรงจำของเรา 💕</h3>
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item">
+                <img src="1.jpg" alt="รูปที่ 1">
+                <div class="gallery-caption"> 💕</div>
+            </div>
+            <div class="gallery-item">
+                <img src="2.jpeg" alt="รูปที่ 2">
+                <div class="gallery-caption"> 💕</div>
+            </div>
+            <div class="gallery-item">
+                <img src="3.jpg" alt="รูปที่ 3">
+                <div class="gallery-caption"> 💕</div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Interactive Buttons Section -->
+        <div class="interactive-section">
+            <h3 class="section-title">✨ ปุ่มพิเศษ ✨</h3>
+            <div class="button-group">
+                <button class="special-btn love-btn" onclick="showILoveYou()">
+                    <span class="btn-icon">💝</span>
+                    <span class="btn-text">กดแล้วบอกรัก</span>
+                </button>
+                <button class="special-btn heart-btn" onclick="createHeartRain()">
+                    <span class="btn-icon">💕</span>
+                    <span class="btn-text">กดแล้วหัวใจลอย</span>
+                </button>
+                <button class="special-btn kiss-btn" onclick="playKissSound()">
+                    <span class="btn-icon">😘</span>
+                    <span class="btn-text">กดแล้วมีเสียงจุ๊บ</span>
+                </button>
+                <button class="special-btn surprise-btn" onclick="showSurprise()">
+                    <span class="btn-icon">🎁</span>
+                    <span class="btn-text">Easter Egg</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Love Counter -->
+        <div class="love-counter">
+            <p>เรารักกันมาแล้ว</p>
+            <div class="counter-display" id="daysCounter"></div>
+            <p class="since-date"> <span id="startDate"></span></p>
+        </div>
+    </div>
+
+    <!-- Modal for I Love You -->
+    <div class="modal" id="loveModal">
+        <div class="modal-content">
+            <div class="big-heart">💖</div>
+            <h2>I LOVE YOU</h2>
+            <p class="love-message">เค้ารักเธอนะ 💕</p>
+            <button class="close-modal" onclick="closeModal()">ปิด</button>
+        </div>
+    </div>
+
+    <!-- Surprise Modal -->
+    <div class="modal" id="surpriseModal">
+        <div class="modal-content surprise-content">
+            <div class="surprise-emoji">🎉🎊🎁</div>
+            <h2>เซอร์ไพรส์!</h2>
+            <p class="surprise-text">เธอคือคนพิเศษที่สุดในโลกนี้<br>ขอบคุณที่อยู่ด้วยกันนะ 💕</p>
+            <div class="surprise-hearts" id="surpriseHearts"></div>
+            <button class="close-modal" onclick="closeSurprise()">ปิด</button>
+        </div>
+    </div>
+
+    <!-- Hidden Kiss Sound -->
+    <audio id="kissSound">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
